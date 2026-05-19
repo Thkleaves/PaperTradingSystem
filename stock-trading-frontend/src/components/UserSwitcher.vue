@@ -42,6 +42,8 @@ async function handleSwitch(session: StoredSession) {
   const result = await authStore.login({ username: session.username, password: session.password })
   if (!result.ok) {
     sessionStore.remove(session.userId)
+  } else {
+    window.location.reload()
   }
 }
 

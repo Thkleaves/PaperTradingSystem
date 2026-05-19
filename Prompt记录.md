@@ -61,7 +61,7 @@
   > 3. 撮合引擎中如何在每次成交后调用 `updatePnlForUser`
   > 4. 曲线的 HTTP 下发方式（登录时随 snapshot 返回 vs 独立 API）
 - **AI 回复**：AI 建议用独立的 `POST /api/pnl/init` 和 `GET /api/pnl/:userId` API，曲线在登录成功后前端单独拉取。给出了日线 CSV 的读取和排序逻辑。
-- **我的调整**：(1) 拒绝了 AI 的独立 API 方案，改为「登录时一次性拉取全量快照」——`POST /api/auth/login` 和 `/register` 的响应直接包含 `pnlCurve` 数组，前端在 `sync` 消息中一并接收。减少 HTTP 请求次数，页面渲染更快；(2) AI 在计算 `computeUserPnl` 时直接用 `avgPrice` 作为持仓成本，我改为需要同时考虑资金余额、冻结余额和持仓市值（用股票的 `initialPrice` 作为估值基准），统一用「总资产 - 初始总资产」作为累计盈亏，与前端展示口径一致；(3) AI 用 `pnlCurveStore.appendEntry` 后没有持久化，我新增了 `snapshot.json` 持久化逻辑（含 `pnlInitialAssets`），重启服务后盈亏曲线不丢失。
+- **我的调整**：(1) 拒绝了 AI 的独立 API 方案，改为「登录时一次性拉取全量快照」——`POST /api/auth/login` 和 `/register` 的响应直接包含 `pnlCurve` 数组，前端在 `sync` 消息中一并接收。减少 HTTP 请求次数，页面渲染更快；(2) AI 在计算 `computeUserPnl` 时直接用 `avgPrice` 作为持仓成本，我改为需要同时考虑资金余额、冻结余额和持仓市值（用股票的 `initialPrice` 作为估值基准），统一用「总资产 - 初始总资产」作为累计盈亏，与前端展示口径一致；(3) AI 用 `pnlCurveStore.appendEntry` 后没有持久化，我新增了 `snapshot.json` 持久化逻辑（含 `pnlInitialAssets`），重启服务后盈亏曲线不丢失；(4) 改为按日结算且永不修改：盘中撮合不再触发 `appendEntry`，`computeUserPnl` 迁移至 `pnlCurveStore`，新增 `settleDailyForAll()` 由 `index.ts` 每 30 秒轮询——仅在日期跨天后才写入当天唯一的盈亏快照，历史数据永久锁定。
 
 ---
 

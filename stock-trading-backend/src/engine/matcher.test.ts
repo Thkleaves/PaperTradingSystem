@@ -184,4 +184,236 @@ describe('撮合引擎单元测试', () => {
     expect(validateSell('u1', '000001', 100)).toBe('持仓不足')
     expect(validateSell('u1', '000001', 50)).toBeNull()
   })
+
+  it('价格优先（卖单方向）：多个卖单，低价优先成交', () => {
+    createUser('u1')
+    createUser('u2')
+    createUser('u3')
+
+    createOrder({ userId: 'u2', stockCode: '000001', type: 'sell', price: 15.0, quantity: 100 })
+    createOrder({ userId: 'u3', stockCode: '000001', type: 'sell', price: 12.0, quantity: 100 })
+
+    const buyOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 16.0, quantity: 100 })
+
+    const result = matchOrder(buyOrder)
+
+    expect(result.trades).toHaveLength(1)
+    expect(result.trades[0].sellOrderId).toBe(ordersStore.getByUser('u3')[0].id)
+
+    const u3Order = ordersStore.getByUser('u3')[0]
+    expect(u3Order.status).toBe('filled')
+    const u2Order = ordersStore.getByUser('u2')[0]
+    expect(u2Order.status).toBe('pending')
+  })
+
+  it('成交价规则：买方先挂单，成交价取买方出价（先到定价）', () => {
+    createUser('u1')
+    createUser('u2')
+
+    const buyOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 14.0, quantity: 100 })
+    const sellOrder = createOrder({ userId: 'u2', stockCode: '000001', type: 'sell', price: 12.0, quantity: 100 })
+
+    const result = matchOrder(sellOrder)
+
+    expect(result.trades).toHaveLength(1)
+    expect(result.trades[0].price).toBe(14.0)
+  })
+
+  it('成交价规则：卖方先挂单，成交价取卖方出价（先到定价）', async () => {
+    createUser('u1')
+    createUser('u2')
+
+    const sellOrder = createOrder({ userId: 'u2', stockCode: '000001', type: 'sell', price: 12.0, quantity: 100 })
+    await new Promise((r) => setTimeout(r, 2))
+    const buyOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 14.0, quantity: 100 })
+
+    const result = matchOrder(buyOrder)
+
+    expect(result.trades).toHaveLength(1)
+    expect(result.trades[0].price).toBe(12.0)
+  })
+
+  it('边界条件：买价等于卖价，应正常成交', () => {
+    createUser('u1')
+    createUser('u2')
+
+    createOrder({ userId: 'u2', stockCode: '000001', type: 'sell', price: 12.0, quantity: 100 })
+
+    const buyOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 12.0, quantity: 100 })
+    const result = matchOrder(buyOrder)
+
+    expect(result.trades).toHaveLength(1)
+    expect(result.trades[0].price).toBe(12.0)
+  })
+
+  it('部分成交后续撮合：partial 卖单被后续新买单继续匹配', () => {
+    createUser('u1')
+    createUser('u2')
+
+    createOrder({ userId: 'u2', stockCode: '000001', type: 'sell', price: 12.0, quantity: 100 })
+
+    const buy1 = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 13.0, quantity: 60 })
+    matchOrder(buy1)
+
+    const sellOrder = ordersStore.getByUser('u2')[0]
+    expect(sellOrder.status).toBe('partial')
+    expect(sellOrder.filledQuantity).toBe(60)
+
+    const buy2 = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 13.0, quantity: 60 })
+    const result = matchOrder(buy2)
+
+    expect(result.trades).toHaveLength(1)
+    expect(result.trades[0].quantity).toBe(40)
+
+    const sellFinal = ordersStore.getById(sellOrder.id)!
+    expect(sellFinal.status).toBe('filled')
+    expect(sellFinal.filledQuantity).toBe(100)
+
+    const buy2Final = ordersStore.getById(buy2.id)!
+    expect(buy2Final.status).toBe('partial')
+    expect(buy2Final.filledQuantity).toBe(40)
+  })
+
+  it('大卖单吃掉多个买单（卖单方向连续撮合）', () => {
+    createUser('u1')
+    createUser('u2')
+    createUser('u3')
+
+    createOrder({ userId: 'u2', stockCode: '000001', type: 'buy', price: 13.0, quantity: 30 })
+    createOrder({ userId: 'u3', stockCode: '000001', type: 'buy', price: 14.0, quantity: 40 })
+
+    const sellOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'sell', price: 12.0, quantity: 100 })
+    const result = matchOrder(sellOrder)
+
+    expect(result.trades).toHaveLength(2)
+
+    let totalQty = 0
+    for (const t of result.trades) {
+      totalQty += t.quantity
+      expect(t.price).toBeGreaterThanOrEqual(12.0)
+    }
+    expect(totalQty).toBe(70)
+
+    const sellFinal = ordersStore.getById(sellOrder.id)!
+    expect(sellFinal.status).toBe('partial')
+    expect(sellFinal.filledQuantity).toBe(70)
+  })
+
+  it('大买单完全吃掉所有卖单后仍有剩余，买单变为 partial', () => {
+    createUser('u1')
+    createUser('u2')
+
+    createOrder({ userId: 'u2', stockCode: '000001', type: 'sell', price: 12.0, quantity: 30 })
+
+    const buyOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 13.0, quantity: 100 })
+    const result = matchOrder(buyOrder)
+
+    expect(result.trades).toHaveLength(1)
+    expect(result.trades[0].quantity).toBe(30)
+
+    const buyFinal = ordersStore.getById(buyOrder.id)!
+    expect(buyFinal.status).toBe('partial')
+    expect(buyFinal.filledQuantity).toBe(30)
+  })
+
+  it('自成交防护：买卖队列中所有委托都属于同一用户，应不成交', () => {
+    createUser('u1')
+    createUser('u2')
+
+    createOrder({ userId: 'u1', stockCode: '000001', type: 'sell', price: 10.0, quantity: 100 })
+    createOrder({ userId: 'u1', stockCode: '000001', type: 'sell', price: 11.0, quantity: 100 })
+    createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 12.0, quantity: 50 })
+
+    const buyOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 15.0, quantity: 100 })
+    const result = matchOrder(buyOrder)
+
+    expect(result.trades).toHaveLength(0)
+
+    const buyFinal = ordersStore.getById(buyOrder.id)!
+    expect(buyFinal.status).toBe('pending')
+  })
+
+  it('自成交防护：同一用户自成交被跳过，他人委托仍可成交', () => {
+    createUser('u1')
+    createUser('u2')
+
+    createOrder({ userId: 'u1', stockCode: '000001', type: 'sell', price: 12.0, quantity: 100 })
+    createOrder({ userId: 'u2', stockCode: '000001', type: 'sell', price: 12.5, quantity: 100 })
+    createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 13.0, quantity: 50 })
+
+    const buyOrder = createOrder({ userId: 'u2', stockCode: '000001', type: 'buy', price: 13.0, quantity: 100 })
+    const result = matchOrder(buyOrder)
+
+    expect(result.trades).toHaveLength(1)
+    expect(result.trades[0].buyOrderId).toBe(buyOrder.id)
+  })
+
+  it('validateBuy 边界：价格 <= 0，数量 <= 0 或非整数应拒绝', () => {
+    createUser('u1', 1_000_000)
+
+    expect(validateBuy(0, 100, 1_000_000)).toBe('价格无效')
+    expect(validateBuy(-5, 100, 1_000_000)).toBe('价格无效')
+    expect(validateBuy(10, 0, 1_000_000)).toBe('数量无效')
+    expect(validateBuy(10, -1, 1_000_000)).toBe('数量无效')
+    expect(validateBuy(10, 10.5, 1_000_000)).toBe('数量无效')
+    expect(validateBuy(10, 100, 1_000_000)).toBeNull()
+  })
+
+  it('validateSell 边界：无持仓、数量 <= 0 或非整数应拒绝', () => {
+    createUser('u1')
+
+    expect(validateSell('u1', '000001', 100)).toBe('持仓不足')
+    expect(validateSell('u1', '000001', 0)).toBe('数量无效')
+    expect(validateSell('u1', '000001', -5)).toBe('数量无效')
+    expect(validateSell('u1', '000001', 10.5)).toBe('数量无效')
+  })
+
+  it('部分成交资金验证：买方只冻结实际成交金额，未成交部分资金保留', async () => {
+    createUser('u1')
+    createUser('u2')
+
+    createOrder({ userId: 'u2', stockCode: '000001', type: 'sell', price: 12.0, quantity: 40 })
+    await new Promise((r) => setTimeout(r, 2))
+
+    const buyOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 13.0, quantity: 100 })
+    matchOrder(buyOrder)
+
+    const u1 = usersStore.getById('u1')!
+    const freezeAmount = 13.0 * 100
+    const tradeCost = 12.0 * 40
+    const refund = (13.0 - 12.0) * 40
+    expect(u1.balance).toBe(1_000_000 - freezeAmount + refund)
+    expect(u1.frozenBalance).toBe(freezeAmount - tradeCost - refund)
+
+    const buyFinal = ordersStore.getById(buyOrder.id)!
+    expect(buyFinal.status).toBe('partial')
+  })
+
+  it('撮合后买卖双方持仓正确更新', () => {
+    createUser('u1')
+    createUser('u2')
+
+    createOrder({ userId: 'u2', stockCode: '000001', type: 'sell', price: 12.0, quantity: 100 })
+
+    const buyOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 13.0, quantity: 100 })
+    matchOrder(buyOrder)
+
+    expect(positionsStore.getQuantity('u1', '000001')).toBe(100)
+    expect(positionsStore.getQuantity('u2', '000001')).toBe(0)
+  })
+
+  it('不同股票代码的订单不应相互撮合', () => {
+    createUser('u1')
+    createUser('u2')
+
+    createOrder({ userId: 'u2', stockCode: '000002', type: 'sell', price: 12.0, quantity: 100 })
+
+    const buyOrder = createOrder({ userId: 'u1', stockCode: '000001', type: 'buy', price: 13.0, quantity: 100 })
+    const result = matchOrder(buyOrder)
+
+    expect(result.trades).toHaveLength(0)
+
+    const buyFinal = ordersStore.getById(buyOrder.id)!
+    expect(buyFinal.status).toBe('pending')
+  })
 })

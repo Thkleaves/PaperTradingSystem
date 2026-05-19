@@ -3,6 +3,8 @@ import { getStockByCode, INITIAL_BALANCE, INITIAL_STOCK_SHARES } from '../types/
 import { readFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { usersStore } from './users.js'
+import { positionsStore } from './positions.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -80,6 +82,22 @@ function computeHistoricalPnl(
   return result
 }
 
+function computeUserPnl(userId: string): number {
+  const user = usersStore.getById(userId)
+  if (!user) return 0
+  const positions = positionsStore.getByUser(userId)
+  let positionValue = 0
+  for (const pos of positions) {
+    const stock = getStockByCode(pos.stockCode)
+    positionValue += pos.quantity * (stock?.initialPrice ?? pos.avgPrice)
+  }
+  const initialAsset = initialAssets.get(userId)
+  if (!initialAsset) return 0
+  return user.balance + user.frozenBalance + positionValue - initialAsset
+}
+
+let lastSettleDate = ''
+
 export const pnlCurveStore = {
   generateForUser(userId: string, stockCodes: string[]): PnlCurveEntry[] {
     let positionCost = 0
@@ -112,7 +130,26 @@ export const pnlCurveStore = {
   appendEntry(userId: string, value: number): void {
     const data = curves.get(userId)
     if (!data) return
-    data.push({ date: todayStr(), value: Math.round(value * 100) / 100 })
+    const today = todayStr()
+    const lastIndex = data.length - 1
+    if (lastIndex >= 0 && data[lastIndex].date === today) {
+      return
+    }
+    data.push({ date: today, value: Math.round(value * 100) / 100 })
+  },
+
+  settleDailyForAll(): void {
+    const today = todayStr()
+    if (lastSettleDate === today) return
+    lastSettleDate = today
+    const allUsers = usersStore.getAll()
+    for (const user of allUsers) {
+      const data = curves.get(user.id)
+      if (!data || data.length === 0) continue
+      if (data[data.length - 1].date === today) continue
+      const pnl = computeUserPnl(user.id)
+      data.push({ date: today, value: Math.round(pnl * 100) / 100 })
+    }
   },
 
   loadFrom(curveMap: Record<string, PnlCurveEntry[]>, assetMap: Record<string, number>): void {

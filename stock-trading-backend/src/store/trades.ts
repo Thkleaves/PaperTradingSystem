@@ -11,6 +11,7 @@ export const tradesStore = {
     stockCode: string
     price: number
     quantity: number
+    time?: number
   }): TradeRecord {
     const trade: TradeRecord = {
       id: uuid(),
@@ -19,7 +20,7 @@ export const tradesStore = {
       stockCode: params.stockCode,
       price: params.price,
       quantity: params.quantity,
-      time: Date.now(),
+      time: params.time ?? Date.now(),
     }
     trades.push(trade)
     return trade

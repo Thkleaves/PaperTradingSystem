@@ -17,3 +17,16 @@ export async function pushEvent(event: RealtimeEvent): Promise<void> {
 export async function pushEvents(events: RealtimeEvent[]): Promise<void> {
   await Promise.all(events.map((e) => pushEvent(e)))
 }
+
+export async function fetchSimTimestamp(): Promise<number> {
+  try {
+    const res = await fetch(`${REALTIME_URL}/internal/timestamp`)
+    if (!res.ok) return Date.now()
+    const data = await res.json() as { timestamp: string }
+    if (!data.timestamp) return Date.now()
+    const ms = Date.parse(data.timestamp.replace(' ', 'T'))
+    return isNaN(ms) ? Date.now() : ms
+  } catch {
+    return Date.now()
+  }
+}

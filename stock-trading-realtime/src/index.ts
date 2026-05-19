@@ -38,6 +38,10 @@ let currentSpeed: number = 1
 let tickTimer: ReturnType<typeof setInterval> | null = null
 let tickStopped = false
 
+export function getCurrentTimestamp(): string {
+  return currentTimestamp
+}
+
 function getTickInterval(): number {
   return Math.max(10, Math.floor(1000 / currentSpeed))
 }

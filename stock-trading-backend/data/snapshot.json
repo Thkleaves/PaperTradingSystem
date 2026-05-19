@@ -4,508 +4,266 @@
       "id": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
       "username": "trader1",
       "password": "123",
-      "balance": 996800,
-      "frozenBalance": 0
+      "balance": 1000000,
+      "frozenBalance": 0,
+      "initialStockCodes": [
+        "600519",
+        "000858",
+        "300750",
+        "002594",
+        "601318"
+      ]
     },
     {
       "id": "f260f822-a7b6-4324-807d-c8e3ea322455",
       "username": "trader2",
       "password": "123",
       "balance": 1000000,
-      "frozenBalance": 0
+      "frozenBalance": 0,
+      "initialStockCodes": [
+        "600519",
+        "000858",
+        "300750",
+        "002594",
+        "601318"
+      ]
     },
     {
       "id": "e9aaa2c7-e316-418d-939d-abcae6171aea",
       "username": "trader3",
       "password": "123",
-      "balance": 1006499,
-      "frozenBalance": 0
+      "balance": 1000000,
+      "frozenBalance": 0,
+      "initialStockCodes": [
+        "600519",
+        "000858",
+        "300750",
+        "002594",
+        "601318"
+      ]
     },
     {
       "id": "f5f1a765-9566-4984-9527-804ef0144d84",
       "username": "trader4",
       "password": "123",
-      "balance": 996917,
-      "frozenBalance": 3083
+      "balance": 1000000,
+      "frozenBalance": 0,
+      "initialStockCodes": [
+        "600519",
+        "000858",
+        "300750",
+        "002594",
+        "601318"
+      ]
     },
     {
       "id": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
       "username": "trader5",
       "password": "123",
-      "balance": 990319,
-      "frozenBalance": 6382
+      "balance": 1000000,
+      "frozenBalance": 0,
+      "initialStockCodes": [
+        "600519",
+        "000858",
+        "300750",
+        "002594",
+        "601318"
+      ]
     },
     {
       "id": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
       "username": "testcao2@qq.com",
       "password": "qq532534854",
       "balance": 1000000,
-      "frozenBalance": 0
+      "frozenBalance": 0,
+      "initialStockCodes": [
+        "600519",
+        "000858",
+        "300750",
+        "002594",
+        "601318"
+      ]
+    },
+    {
+      "id": "e953b9f9-780c-49bd-9e68-589a079b0efa",
+      "username": "trader6",
+      "password": "`12",
+      "balance": 1000000,
+      "frozenBalance": 0,
+      "initialStockCodes": [
+        "300124",
+        "000725",
+        "000063",
+        "002415",
+        "300750"
+      ]
+    },
+    {
+      "id": "63f32b56-ae49-4ef1-ab1b-a2eabdcdc97d",
+      "username": "Trader1",
+      "password": "123",
+      "balance": 1033973,
+      "frozenBalance": 0,
+      "initialStockCodes": [
+        "600809",
+        "000333",
+        "601899",
+        "300124",
+        "002475"
+      ]
+    },
+    {
+      "id": "a8462299-0894-4467-b31c-ac5f0c3579f3",
+      "username": "Trader2",
+      "password": "123",
+      "balance": 932068,
+      "frozenBalance": 33959,
+      "initialStockCodes": [
+        "002594",
+        "000725",
+        "000063",
+        "002475",
+        "002415"
+      ]
     }
   ],
   "orders": [
     {
-      "id": "0ce7ce12-1726-4200-929e-b33e9aa2f101",
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "300059",
-      "type": "buy",
-      "price": 32,
-      "quantity": 100,
-      "filledQuantity": 100,
-      "status": "filled",
-      "createdAt": 1778776079639
-    },
-    {
-      "id": "85bbec74-421f-47b8-be64-51f9999db80b",
-      "userId": "f5f1a765-9566-4984-9527-804ef0144d84",
-      "stockCode": "300059",
-      "type": "buy",
-      "price": 30.83,
-      "quantity": 100,
-      "filledQuantity": 0,
-      "status": "pending",
-      "createdAt": 1778777480003
-    },
-    {
-      "id": "e025b7b9-10cc-44ba-ba78-c3d0f2f3ec16",
-      "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
-      "stockCode": "300059",
-      "type": "buy",
-      "price": 30.83,
-      "quantity": 100,
-      "filledQuantity": 0,
-      "status": "pending",
-      "createdAt": 1778827149777
-    },
-    {
-      "id": "4d0ac603-a737-4f85-9510-7becdb0fa936",
-      "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
-      "stockCode": "300059",
-      "type": "buy",
-      "price": 32.99,
-      "quantity": 100,
-      "filledQuantity": 100,
-      "status": "filled",
-      "createdAt": 1778828982687
-    },
-    {
-      "id": "fd96c11f-f92f-4b40-9c21-de4c5f7a3a93",
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "300059",
+      "id": "5c4dc26e-71df-4da8-8024-61f5c013787e",
+      "userId": "63f32b56-ae49-4ef1-ab1b-a2eabdcdc97d",
+      "stockCode": "600809",
       "type": "sell",
-      "price": 30.83,
+      "price": 339.73,
       "quantity": 100,
       "filledQuantity": 100,
       "status": "filled",
-      "createdAt": 1778829808192
+      "createdAt": 1779204425418
     },
     {
-      "id": "533cd852-fde5-4a7e-8bd8-6f6a48393dc3",
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "300059",
-      "type": "sell",
-      "price": 28,
-      "quantity": 100,
-      "filledQuantity": 100,
-      "status": "filled",
-      "createdAt": 1778829933609
-    },
-    {
-      "id": "8c963962-d81e-4405-ac42-f5f97d278518",
-      "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
-      "stockCode": "300059",
+      "id": "6846e4f5-2a6a-4e99-a58c-1174032acc8a",
+      "userId": "a8462299-0894-4467-b31c-ac5f0c3579f3",
+      "stockCode": "600809",
       "type": "buy",
-      "price": 32.99,
+      "price": 339.59,
       "quantity": 100,
       "filledQuantity": 0,
       "status": "pending",
-      "createdAt": 1778830449669
+      "createdAt": 1779204429125
+    },
+    {
+      "id": "4b3386e7-b602-4db4-b88a-fed9a444ceb1",
+      "userId": "a8462299-0894-4467-b31c-ac5f0c3579f3",
+      "stockCode": "600809",
+      "type": "buy",
+      "price": 339.73,
+      "quantity": 100,
+      "filledQuantity": 100,
+      "status": "filled",
+      "createdAt": 1779204434543
     }
   ],
   "positions": [
     {
       "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
       "stockCode": "600519",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 1450
     },
     {
       "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
       "stockCode": "000858",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 130
     },
     {
       "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
       "stockCode": "300750",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 250
     },
     {
       "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
       "stockCode": "002594",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 280
     },
     {
       "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
       "stockCode": "601318",
-      "quantity": 10000,
-      "avgPrice": 50
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "600036",
-      "quantity": 10000,
-      "avgPrice": 42
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "000333",
-      "quantity": 10000,
-      "avgPrice": 72
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "000651",
-      "quantity": 10000,
-      "avgPrice": 42
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "600276",
-      "quantity": 10000,
-      "avgPrice": 48
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "000725",
-      "quantity": 10000,
-      "avgPrice": 4.5
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "002415",
-      "quantity": 10000,
-      "avgPrice": 33
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "300059",
-      "quantity": 10100,
-      "avgPrice": 22.099009900990097
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "601012",
-      "quantity": 10000,
-      "avgPrice": 16
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "600900",
-      "quantity": 10000,
-      "avgPrice": 29
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "002475",
-      "quantity": 10000,
-      "avgPrice": 40
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "601899",
-      "quantity": 10000,
-      "avgPrice": 18
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "000063",
-      "quantity": 10000,
-      "avgPrice": 38
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "600809",
-      "quantity": 10000,
-      "avgPrice": 200
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "300124",
-      "quantity": 10000,
-      "avgPrice": 65
-    },
-    {
-      "userId": "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855",
-      "stockCode": "002230",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 50
     },
     {
       "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
       "stockCode": "600519",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 1450
     },
     {
       "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
       "stockCode": "000858",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 130
     },
     {
       "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
       "stockCode": "300750",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 250
     },
     {
       "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
       "stockCode": "002594",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 280
     },
     {
       "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
       "stockCode": "601318",
-      "quantity": 10000,
-      "avgPrice": 50
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "600036",
-      "quantity": 10000,
-      "avgPrice": 42
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "000333",
-      "quantity": 10000,
-      "avgPrice": 72
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "000651",
-      "quantity": 10000,
-      "avgPrice": 42
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "600276",
-      "quantity": 10000,
-      "avgPrice": 48
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "000725",
-      "quantity": 10000,
-      "avgPrice": 4.5
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "002415",
-      "quantity": 10000,
-      "avgPrice": 33
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "300059",
-      "quantity": 10000,
-      "avgPrice": 22
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "601012",
-      "quantity": 10000,
-      "avgPrice": 16
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "600900",
-      "quantity": 10000,
-      "avgPrice": 29
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "002475",
-      "quantity": 10000,
-      "avgPrice": 40
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "601899",
-      "quantity": 10000,
-      "avgPrice": 18
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "000063",
-      "quantity": 10000,
-      "avgPrice": 38
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "600809",
-      "quantity": 10000,
-      "avgPrice": 200
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "300124",
-      "quantity": 10000,
-      "avgPrice": 65
-    },
-    {
-      "userId": "f260f822-a7b6-4324-807d-c8e3ea322455",
-      "stockCode": "002230",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 50
     },
     {
       "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
       "stockCode": "600519",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 1450
     },
     {
       "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
       "stockCode": "000858",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 130
     },
     {
       "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
       "stockCode": "300750",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 250
     },
     {
       "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
       "stockCode": "002594",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 280
     },
     {
       "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
       "stockCode": "601318",
-      "quantity": 10000,
-      "avgPrice": 50
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "600036",
-      "quantity": 10000,
-      "avgPrice": 42
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "000333",
-      "quantity": 10000,
-      "avgPrice": 72
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "000651",
-      "quantity": 10000,
-      "avgPrice": 42
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "600276",
-      "quantity": 10000,
-      "avgPrice": 48
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "000725",
-      "quantity": 10000,
-      "avgPrice": 4.5
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "002415",
-      "quantity": 10000,
-      "avgPrice": 33
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "300059",
-      "quantity": 9800,
-      "avgPrice": 22
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "601012",
-      "quantity": 10000,
-      "avgPrice": 16
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "600900",
-      "quantity": 10000,
-      "avgPrice": 29
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "002475",
-      "quantity": 10000,
-      "avgPrice": 40
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "601899",
-      "quantity": 10000,
-      "avgPrice": 18
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "000063",
-      "quantity": 10000,
-      "avgPrice": 38
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "600809",
-      "quantity": 10000,
-      "avgPrice": 200
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "300124",
-      "quantity": 10000,
-      "avgPrice": 65
-    },
-    {
-      "userId": "e9aaa2c7-e316-418d-939d-abcae6171aea",
-      "stockCode": "002230",
-      "quantity": 10000,
+      "quantity": 1000,
       "avgPrice": 50
     },
     {
       "userId": "f5f1a765-9566-4984-9527-804ef0144d84",
-      "stockCode": "002594",
+      "stockCode": "600519",
       "quantity": 1000,
-      "avgPrice": 280
+      "avgPrice": 1450
     },
     {
       "userId": "f5f1a765-9566-4984-9527-804ef0144d84",
-      "stockCode": "000651",
+      "stockCode": "000858",
       "quantity": 1000,
-      "avgPrice": 42
-    },
-    {
-      "userId": "f5f1a765-9566-4984-9527-804ef0144d84",
-      "stockCode": "600036",
-      "quantity": 1000,
-      "avgPrice": 42
-    },
-    {
-      "userId": "f5f1a765-9566-4984-9527-804ef0144d84",
-      "stockCode": "300124",
-      "quantity": 1000,
-      "avgPrice": 65
+      "avgPrice": 130
     },
     {
       "userId": "f5f1a765-9566-4984-9527-804ef0144d84",
@@ -514,22 +272,34 @@
       "avgPrice": 250
     },
     {
-      "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
-      "stockCode": "601899",
+      "userId": "f5f1a765-9566-4984-9527-804ef0144d84",
+      "stockCode": "002594",
       "quantity": 1000,
-      "avgPrice": 18
+      "avgPrice": 280
+    },
+    {
+      "userId": "f5f1a765-9566-4984-9527-804ef0144d84",
+      "stockCode": "601318",
+      "quantity": 1000,
+      "avgPrice": 50
     },
     {
       "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
-      "stockCode": "000725",
+      "stockCode": "600519",
       "quantity": 1000,
-      "avgPrice": 4.5
+      "avgPrice": 1450
     },
     {
       "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
-      "stockCode": "000333",
+      "stockCode": "000858",
       "quantity": 1000,
-      "avgPrice": 72
+      "avgPrice": 130
+    },
+    {
+      "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
+      "stockCode": "300750",
+      "quantity": 1000,
+      "avgPrice": 250
     },
     {
       "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
@@ -539,718 +309,1293 @@
     },
     {
       "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
-      "stockCode": "601012",
+      "stockCode": "601318",
       "quantity": 1000,
-      "avgPrice": 16
+      "avgPrice": 50
     },
     {
-      "userId": "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77",
-      "stockCode": "300059",
+      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
+      "stockCode": "600519",
+      "quantity": 1000,
+      "avgPrice": 1450
+    },
+    {
+      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
+      "stockCode": "000858",
+      "quantity": 1000,
+      "avgPrice": 130
+    },
+    {
+      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
+      "stockCode": "300750",
+      "quantity": 1000,
+      "avgPrice": 250
+    },
+    {
+      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
+      "stockCode": "002594",
+      "quantity": 1000,
+      "avgPrice": 280
+    },
+    {
+      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
+      "stockCode": "601318",
+      "quantity": 1000,
+      "avgPrice": 50
+    },
+    {
+      "userId": "e953b9f9-780c-49bd-9e68-589a079b0efa",
+      "stockCode": "300124",
+      "quantity": 1000,
+      "avgPrice": 65
+    },
+    {
+      "userId": "e953b9f9-780c-49bd-9e68-589a079b0efa",
+      "stockCode": "000725",
+      "quantity": 1000,
+      "avgPrice": 4.5
+    },
+    {
+      "userId": "e953b9f9-780c-49bd-9e68-589a079b0efa",
+      "stockCode": "000063",
+      "quantity": 1000,
+      "avgPrice": 38
+    },
+    {
+      "userId": "e953b9f9-780c-49bd-9e68-589a079b0efa",
+      "stockCode": "002415",
+      "quantity": 1000,
+      "avgPrice": 33
+    },
+    {
+      "userId": "e953b9f9-780c-49bd-9e68-589a079b0efa",
+      "stockCode": "300750",
+      "quantity": 1000,
+      "avgPrice": 250
+    },
+    {
+      "userId": "63f32b56-ae49-4ef1-ab1b-a2eabdcdc97d",
+      "stockCode": "600809",
+      "quantity": 900,
+      "avgPrice": 200
+    },
+    {
+      "userId": "63f32b56-ae49-4ef1-ab1b-a2eabdcdc97d",
+      "stockCode": "000333",
+      "quantity": 1000,
+      "avgPrice": 72
+    },
+    {
+      "userId": "63f32b56-ae49-4ef1-ab1b-a2eabdcdc97d",
+      "stockCode": "601899",
+      "quantity": 1000,
+      "avgPrice": 18
+    },
+    {
+      "userId": "63f32b56-ae49-4ef1-ab1b-a2eabdcdc97d",
+      "stockCode": "300124",
+      "quantity": 1000,
+      "avgPrice": 65
+    },
+    {
+      "userId": "63f32b56-ae49-4ef1-ab1b-a2eabdcdc97d",
+      "stockCode": "002475",
+      "quantity": 1000,
+      "avgPrice": 40
+    },
+    {
+      "userId": "a8462299-0894-4467-b31c-ac5f0c3579f3",
+      "stockCode": "002594",
+      "quantity": 1000,
+      "avgPrice": 280
+    },
+    {
+      "userId": "a8462299-0894-4467-b31c-ac5f0c3579f3",
+      "stockCode": "000725",
+      "quantity": 1000,
+      "avgPrice": 4.5
+    },
+    {
+      "userId": "a8462299-0894-4467-b31c-ac5f0c3579f3",
+      "stockCode": "000063",
+      "quantity": 1000,
+      "avgPrice": 38
+    },
+    {
+      "userId": "a8462299-0894-4467-b31c-ac5f0c3579f3",
+      "stockCode": "002475",
+      "quantity": 1000,
+      "avgPrice": 40
+    },
+    {
+      "userId": "a8462299-0894-4467-b31c-ac5f0c3579f3",
+      "stockCode": "002415",
+      "quantity": 1000,
+      "avgPrice": 33
+    },
+    {
+      "userId": "a8462299-0894-4467-b31c-ac5f0c3579f3",
+      "stockCode": "600809",
       "quantity": 100,
-      "avgPrice": 32.99
-    },
-    {
-      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
-      "stockCode": "300124",
-      "quantity": 1000,
-      "avgPrice": 65
-    },
-    {
-      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
-      "stockCode": "002230",
-      "quantity": 1000,
-      "avgPrice": 50
-    },
-    {
-      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
-      "stockCode": "000725",
-      "quantity": 1000,
-      "avgPrice": 4.5
-    },
-    {
-      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
-      "stockCode": "600276",
-      "quantity": 1000,
-      "avgPrice": 48
-    },
-    {
-      "userId": "aa6edb5c-8be3-4ed3-86a1-b7d14253c316",
-      "stockCode": "000858",
-      "quantity": 1000,
-      "avgPrice": 130
+      "avgPrice": 339.73
     }
   ],
   "trades": [
     {
-      "id": "bbd09170-2acc-4e2c-bb68-b4b7b35d7675",
-      "buyOrderId": "4d0ac603-a737-4f85-9510-7becdb0fa936",
-      "sellOrderId": "fd96c11f-f92f-4b40-9c21-de4c5f7a3a93",
-      "stockCode": "300059",
-      "price": 32.99,
+      "id": "7fc5a5e9-f275-4d38-aace-6677db1f0532",
+      "buyOrderId": "4b3386e7-b602-4db4-b88a-fed9a444ceb1",
+      "sellOrderId": "5c4dc26e-71df-4da8-8024-61f5c013787e",
+      "stockCode": "600809",
+      "price": 339.73,
       "quantity": 100,
-      "time": 1778829808197
-    },
-    {
-      "id": "b18146af-2770-401c-9dcc-733d5f718fd2",
-      "buyOrderId": "0ce7ce12-1726-4200-929e-b33e9aa2f101",
-      "sellOrderId": "fd96c11f-f92f-4b40-9c21-de4c5f7a3a93",
-      "stockCode": "300059",
-      "price": 32,
-      "quantity": 0,
-      "time": 1778829808198
-    },
-    {
-      "id": "e6bf3f90-ccf6-4565-942c-f46fe368ff3f",
-      "buyOrderId": "0ce7ce12-1726-4200-929e-b33e9aa2f101",
-      "sellOrderId": "533cd852-fde5-4a7e-8bd8-6f6a48393dc3",
-      "stockCode": "300059",
-      "price": 32,
-      "quantity": 100,
-      "time": 1778829933609
-    },
-    {
-      "id": "b8ef5d9f-4cc3-4dfa-bea9-f290b83bf9fe",
-      "buyOrderId": "85bbec74-421f-47b8-be64-51f9999db80b",
-      "sellOrderId": "533cd852-fde5-4a7e-8bd8-6f6a48393dc3",
-      "stockCode": "300059",
-      "price": 30.83,
-      "quantity": 0,
-      "time": 1778829933609
+      "time": 1767150501000
     }
   ],
   "pnlCurves": {
-    "f260f822-a7b6-4324-807d-c8e3ea322455": [
+    "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855": [
+      {
+        "date": "2025-11-19",
+        "value": 965980
+      },
+      {
+        "date": "2025-11-20",
+        "value": 1008780
+      },
       {
         "date": "2025-11-21",
-        "value": 11437100
+        "value": 991240
       },
       {
         "date": "2025-11-24",
-        "value": 11419600
+        "value": 986450
       },
       {
         "date": "2025-11-25",
-        "value": 11534800
+        "value": 1000610
       },
       {
         "date": "2025-11-26",
-        "value": 10820300
+        "value": 917600
       },
       {
         "date": "2025-11-27",
-        "value": 10870600
+        "value": 907720
       },
       {
         "date": "2025-11-28",
-        "value": 11364700
+        "value": 959990
       },
       {
         "date": "2025-12-01",
-        "value": 11527800
+        "value": 975670
       },
       {
         "date": "2025-12-02",
-        "value": 11816400
+        "value": 995810
       },
       {
         "date": "2025-12-03",
-        "value": 11638400
+        "value": 977250
       },
       {
         "date": "2025-12-04",
-        "value": 11819500
+        "value": 987160
       },
       {
         "date": "2025-12-05",
-        "value": 12150600
+        "value": 1013070
       },
       {
         "date": "2025-12-08",
-        "value": 11905200
+        "value": 990480
       },
       {
         "date": "2025-12-09",
-        "value": 12221000
+        "value": 1025520
       },
       {
         "date": "2025-12-10",
-        "value": 12540000
+        "value": 1060510
       },
       {
         "date": "2025-12-11",
-        "value": 12834100
+        "value": 1093360
       },
       {
         "date": "2025-12-12",
-        "value": 13239300
+        "value": 1122960
       },
       {
         "date": "2025-12-15",
-        "value": 13345500
+        "value": 1124190
       },
       {
         "date": "2025-12-16",
-        "value": 13472000
+        "value": 1147330
       },
       {
         "date": "2025-12-17",
-        "value": 13954400
+        "value": 1198730
       },
       {
         "date": "2025-12-18",
-        "value": 13068700
+        "value": 1114100
       },
       {
         "date": "2025-12-19",
-        "value": 13180200
+        "value": 1123760
       },
       {
         "date": "2025-12-22",
-        "value": 12847600
+        "value": 1096120
       },
       {
         "date": "2025-12-23",
-        "value": 12582400
+        "value": 1075060
       },
       {
         "date": "2025-12-24",
-        "value": 12699100
+        "value": 1089820
       },
       {
         "date": "2025-12-25",
-        "value": 12823100
+        "value": 1110900
       },
       {
         "date": "2025-12-26",
-        "value": 12574300
+        "value": 1081430
       },
       {
         "date": "2025-12-29",
-        "value": 12570400
+        "value": 1085650
       },
       {
         "date": "2025-12-30",
-        "value": 11998100
+        "value": 1031470
       },
       {
-        "date": "2025-12-31",
-        "value": 11541500
+        "date": "2026-05-19",
+        "value": 0
+      }
+    ],
+    "f260f822-a7b6-4324-807d-c8e3ea322455": [
+      {
+        "date": "2025-11-19",
+        "value": 965980
       },
       {
-        "date": "2026-01-02",
-        "value": 11499000
+        "date": "2025-11-20",
+        "value": 1008780
+      },
+      {
+        "date": "2025-11-21",
+        "value": 991240
+      },
+      {
+        "date": "2025-11-24",
+        "value": 986450
+      },
+      {
+        "date": "2025-11-25",
+        "value": 1000610
+      },
+      {
+        "date": "2025-11-26",
+        "value": 917600
+      },
+      {
+        "date": "2025-11-27",
+        "value": 907720
+      },
+      {
+        "date": "2025-11-28",
+        "value": 959990
+      },
+      {
+        "date": "2025-12-01",
+        "value": 975670
+      },
+      {
+        "date": "2025-12-02",
+        "value": 995810
+      },
+      {
+        "date": "2025-12-03",
+        "value": 977250
+      },
+      {
+        "date": "2025-12-04",
+        "value": 987160
+      },
+      {
+        "date": "2025-12-05",
+        "value": 1013070
+      },
+      {
+        "date": "2025-12-08",
+        "value": 990480
+      },
+      {
+        "date": "2025-12-09",
+        "value": 1025520
+      },
+      {
+        "date": "2025-12-10",
+        "value": 1060510
+      },
+      {
+        "date": "2025-12-11",
+        "value": 1093360
+      },
+      {
+        "date": "2025-12-12",
+        "value": 1122960
+      },
+      {
+        "date": "2025-12-15",
+        "value": 1124190
+      },
+      {
+        "date": "2025-12-16",
+        "value": 1147330
+      },
+      {
+        "date": "2025-12-17",
+        "value": 1198730
+      },
+      {
+        "date": "2025-12-18",
+        "value": 1114100
+      },
+      {
+        "date": "2025-12-19",
+        "value": 1123760
+      },
+      {
+        "date": "2025-12-22",
+        "value": 1096120
+      },
+      {
+        "date": "2025-12-23",
+        "value": 1075060
+      },
+      {
+        "date": "2025-12-24",
+        "value": 1089820
+      },
+      {
+        "date": "2025-12-25",
+        "value": 1110900
+      },
+      {
+        "date": "2025-12-26",
+        "value": 1081430
+      },
+      {
+        "date": "2025-12-29",
+        "value": 1085650
+      },
+      {
+        "date": "2025-12-30",
+        "value": 1031470
+      },
+      {
+        "date": "2026-05-19",
+        "value": 0
       }
     ],
     "e9aaa2c7-e316-418d-939d-abcae6171aea": [
       {
+        "date": "2025-11-19",
+        "value": 965980
+      },
+      {
+        "date": "2025-11-20",
+        "value": 1008780
+      },
+      {
         "date": "2025-11-21",
-        "value": 11437100
+        "value": 991240
       },
       {
         "date": "2025-11-24",
-        "value": 11419600
+        "value": 986450
       },
       {
         "date": "2025-11-25",
-        "value": 11534800
+        "value": 1000610
       },
       {
         "date": "2025-11-26",
-        "value": 10820300
+        "value": 917600
       },
       {
         "date": "2025-11-27",
-        "value": 10870600
+        "value": 907720
       },
       {
         "date": "2025-11-28",
-        "value": 11364700
+        "value": 959990
       },
       {
         "date": "2025-12-01",
-        "value": 11527800
+        "value": 975670
       },
       {
         "date": "2025-12-02",
-        "value": 11816400
+        "value": 995810
       },
       {
         "date": "2025-12-03",
-        "value": 11638400
+        "value": 977250
       },
       {
         "date": "2025-12-04",
-        "value": 11819500
+        "value": 987160
       },
       {
         "date": "2025-12-05",
-        "value": 12150600
+        "value": 1013070
       },
       {
         "date": "2025-12-08",
-        "value": 11905200
+        "value": 990480
       },
       {
         "date": "2025-12-09",
-        "value": 12221000
+        "value": 1025520
       },
       {
         "date": "2025-12-10",
-        "value": 12540000
+        "value": 1060510
       },
       {
         "date": "2025-12-11",
-        "value": 12834100
+        "value": 1093360
       },
       {
         "date": "2025-12-12",
-        "value": 13239300
+        "value": 1122960
       },
       {
         "date": "2025-12-15",
-        "value": 13345500
+        "value": 1124190
       },
       {
         "date": "2025-12-16",
-        "value": 13472000
+        "value": 1147330
       },
       {
         "date": "2025-12-17",
-        "value": 13954400
+        "value": 1198730
       },
       {
         "date": "2025-12-18",
-        "value": 13068700
+        "value": 1114100
       },
       {
         "date": "2025-12-19",
-        "value": 13180200
+        "value": 1123760
       },
       {
         "date": "2025-12-22",
-        "value": 12847600
+        "value": 1096120
       },
       {
         "date": "2025-12-23",
-        "value": 12582400
+        "value": 1075060
       },
       {
         "date": "2025-12-24",
-        "value": 12699100
+        "value": 1089820
       },
       {
         "date": "2025-12-25",
-        "value": 12823100
+        "value": 1110900
       },
       {
         "date": "2025-12-26",
-        "value": 12574300
+        "value": 1081430
       },
       {
         "date": "2025-12-29",
-        "value": 12570400
+        "value": 1085650
       },
       {
         "date": "2025-12-30",
-        "value": 11998100
+        "value": 1031470
       },
       {
-        "date": "2025-12-31",
-        "value": 11541500
-      },
-      {
-        "date": "2026-01-02",
-        "value": 11499000
-      },
-      {
-        "date": "2026-05-15",
-        "value": 1099
-      },
-      {
-        "date": "2026-05-15",
-        "value": 2099
+        "date": "2026-05-19",
+        "value": 0
       }
     ],
     "f5f1a765-9566-4984-9527-804ef0144d84": [
       {
+        "date": "2025-11-19",
+        "value": 965980
+      },
+      {
+        "date": "2025-11-20",
+        "value": 1008780
+      },
+      {
         "date": "2025-11-21",
-        "value": 286670
+        "value": 991240
       },
       {
         "date": "2025-11-24",
-        "value": 281770
+        "value": 986450
       },
       {
         "date": "2025-11-25",
-        "value": 273220
+        "value": 1000610
       },
       {
         "date": "2025-11-26",
-        "value": 272240
+        "value": 917600
       },
       {
         "date": "2025-11-27",
-        "value": 249070
+        "value": 907720
       },
       {
         "date": "2025-11-28",
-        "value": 238740
+        "value": 959990
       },
       {
         "date": "2025-12-01",
-        "value": 245920
+        "value": 975670
       },
       {
         "date": "2025-12-02",
-        "value": 244220
+        "value": 995810
       },
       {
         "date": "2025-12-03",
-        "value": 231080
+        "value": 977250
       },
       {
         "date": "2025-12-04",
-        "value": 225510
+        "value": 987160
       },
       {
         "date": "2025-12-05",
-        "value": 217220
+        "value": 1013070
       },
       {
         "date": "2025-12-08",
-        "value": 208370
+        "value": 990480
       },
       {
         "date": "2025-12-09",
-        "value": 210480
+        "value": 1025520
       },
       {
         "date": "2025-12-10",
-        "value": 217110
+        "value": 1060510
       },
       {
         "date": "2025-12-11",
-        "value": 215330
+        "value": 1093360
       },
       {
         "date": "2025-12-12",
-        "value": 223990
+        "value": 1122960
       },
       {
         "date": "2025-12-15",
-        "value": 216670
+        "value": 1124190
       },
       {
         "date": "2025-12-16",
-        "value": 233630
+        "value": 1147330
       },
       {
         "date": "2025-12-17",
-        "value": 230600
+        "value": 1198730
       },
       {
         "date": "2025-12-18",
-        "value": 208910
+        "value": 1114100
       },
       {
         "date": "2025-12-19",
-        "value": 205230
+        "value": 1123760
       },
       {
         "date": "2025-12-22",
-        "value": 211130
+        "value": 1096120
       },
       {
         "date": "2025-12-23",
-        "value": 201570
+        "value": 1075060
       },
       {
         "date": "2025-12-24",
-        "value": 186930
+        "value": 1089820
       },
       {
         "date": "2025-12-25",
-        "value": 197520
+        "value": 1110900
       },
       {
         "date": "2025-12-26",
-        "value": 185060
+        "value": 1081430
       },
       {
         "date": "2025-12-29",
-        "value": 201870
+        "value": 1085650
       },
       {
         "date": "2025-12-30",
-        "value": 196610
+        "value": 1031470
       },
       {
-        "date": "2025-12-31",
-        "value": 177320
-      },
-      {
-        "date": "2026-01-02",
-        "value": 172260
-      },
-      {
-        "date": "2026-05-15",
+        "date": "2026-05-19",
         "value": 0
       }
     ],
     "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77": [
       {
+        "date": "2025-11-19",
+        "value": 965980
+      },
+      {
+        "date": "2025-11-20",
+        "value": 1008780
+      },
+      {
         "date": "2025-11-21",
-        "value": 229590
+        "value": 991240
       },
       {
         "date": "2025-11-24",
-        "value": 227280
+        "value": 986450
       },
       {
         "date": "2025-11-25",
-        "value": 220970
+        "value": 1000610
       },
       {
         "date": "2025-11-26",
-        "value": 212280
+        "value": 917600
       },
       {
         "date": "2025-11-27",
-        "value": 207160
+        "value": 907720
       },
       {
         "date": "2025-11-28",
-        "value": 200780
+        "value": 959990
       },
       {
         "date": "2025-12-01",
-        "value": 202970
+        "value": 975670
       },
       {
         "date": "2025-12-02",
-        "value": 196170
+        "value": 995810
       },
       {
         "date": "2025-12-03",
-        "value": 180860
+        "value": 977250
       },
       {
         "date": "2025-12-04",
-        "value": 184580
+        "value": 987160
       },
       {
         "date": "2025-12-05",
-        "value": 175220
+        "value": 1013070
       },
       {
         "date": "2025-12-08",
-        "value": 163220
+        "value": 990480
       },
       {
         "date": "2025-12-09",
-        "value": 166060
+        "value": 1025520
       },
       {
         "date": "2025-12-10",
-        "value": 169640
+        "value": 1060510
       },
       {
         "date": "2025-12-11",
-        "value": 160820
+        "value": 1093360
       },
       {
         "date": "2025-12-12",
-        "value": 175670
+        "value": 1122960
       },
       {
         "date": "2025-12-15",
-        "value": 157080
+        "value": 1124190
       },
       {
         "date": "2025-12-16",
-        "value": 174540
+        "value": 1147330
       },
       {
         "date": "2025-12-17",
-        "value": 167410
+        "value": 1198730
       },
       {
         "date": "2025-12-18",
-        "value": 151500
+        "value": 1114100
       },
       {
         "date": "2025-12-19",
-        "value": 149990
+        "value": 1123760
       },
       {
         "date": "2025-12-22",
-        "value": 153250
+        "value": 1096120
       },
       {
         "date": "2025-12-23",
-        "value": 137500
+        "value": 1075060
       },
       {
         "date": "2025-12-24",
-        "value": 137400
+        "value": 1089820
       },
       {
         "date": "2025-12-25",
-        "value": 137650
+        "value": 1110900
       },
       {
         "date": "2025-12-26",
-        "value": 130560
+        "value": 1081430
       },
       {
         "date": "2025-12-29",
-        "value": 147860
+        "value": 1085650
       },
       {
         "date": "2025-12-30",
-        "value": 150540
+        "value": 1031470
       },
       {
-        "date": "2025-12-31",
-        "value": 137790
-      },
-      {
-        "date": "2026-01-02",
-        "value": 129570
-      },
-      {
-        "date": "2026-05-15",
-        "value": -1099
+        "date": "2026-05-19",
+        "value": 0
       }
     ],
     "aa6edb5c-8be3-4ed3-86a1-b7d14253c316": [
       {
+        "date": "2025-11-19",
+        "value": 965980
+      },
+      {
+        "date": "2025-11-20",
+        "value": 1008780
+      },
+      {
         "date": "2025-11-21",
-        "value": -40090
+        "value": 991240
       },
       {
         "date": "2025-11-24",
-        "value": -39310
+        "value": 986450
       },
       {
         "date": "2025-11-25",
-        "value": -40000
+        "value": 1000610
       },
       {
         "date": "2025-11-26",
-        "value": -40760
+        "value": 917600
       },
       {
         "date": "2025-11-27",
-        "value": -38450
+        "value": 907720
       },
       {
         "date": "2025-11-28",
-        "value": -43050
+        "value": 959990
       },
       {
         "date": "2025-12-01",
-        "value": -45960
+        "value": 975670
       },
       {
         "date": "2025-12-02",
-        "value": -47450
+        "value": 995810
       },
       {
         "date": "2025-12-03",
-        "value": -43830
+        "value": 977250
       },
       {
         "date": "2025-12-04",
-        "value": -43620
+        "value": 987160
       },
       {
         "date": "2025-12-05",
-        "value": -45290
+        "value": 1013070
       },
       {
         "date": "2025-12-08",
-        "value": -44270
+        "value": 990480
       },
       {
         "date": "2025-12-09",
-        "value": -45550
+        "value": 1025520
       },
       {
         "date": "2025-12-10",
-        "value": -47340
+        "value": 1060510
       },
       {
         "date": "2025-12-11",
-        "value": -45460
+        "value": 1093360
       },
       {
         "date": "2025-12-12",
-        "value": -46980
+        "value": 1122960
       },
       {
         "date": "2025-12-15",
-        "value": -47670
+        "value": 1124190
       },
       {
         "date": "2025-12-16",
-        "value": -49530
+        "value": 1147330
       },
       {
         "date": "2025-12-17",
-        "value": -48410
+        "value": 1198730
       },
       {
         "date": "2025-12-18",
-        "value": -45230
+        "value": 1114100
       },
       {
         "date": "2025-12-19",
-        "value": -45720
+        "value": 1123760
       },
       {
         "date": "2025-12-22",
-        "value": -50860
+        "value": 1096120
       },
       {
         "date": "2025-12-23",
-        "value": -52060
+        "value": 1075060
       },
       {
         "date": "2025-12-24",
-        "value": -47460
+        "value": 1089820
       },
       {
         "date": "2025-12-25",
-        "value": -46850
+        "value": 1110900
       },
       {
         "date": "2025-12-26",
-        "value": -45970
+        "value": 1081430
       },
       {
         "date": "2025-12-29",
-        "value": -46570
+        "value": 1085650
       },
       {
         "date": "2025-12-30",
-        "value": -44940
+        "value": 1031470
       },
       {
-        "date": "2025-12-31",
-        "value": -44730
+        "date": "2026-05-19",
+        "value": 0
+      }
+    ],
+    "e953b9f9-780c-49bd-9e68-589a079b0efa": [
+      {
+        "date": "2025-11-19",
+        "value": 39040
       },
       {
-        "date": "2026-01-02",
-        "value": -37760
+        "date": "2025-11-20",
+        "value": 45530
+      },
+      {
+        "date": "2025-11-21",
+        "value": 49900
+      },
+      {
+        "date": "2025-11-24",
+        "value": 50980
+      },
+      {
+        "date": "2025-11-25",
+        "value": 49600
+      },
+      {
+        "date": "2025-11-26",
+        "value": 57990
+      },
+      {
+        "date": "2025-11-27",
+        "value": 39770
+      },
+      {
+        "date": "2025-11-28",
+        "value": 38010
+      },
+      {
+        "date": "2025-12-01",
+        "value": 45530
+      },
+      {
+        "date": "2025-12-02",
+        "value": 55240
+      },
+      {
+        "date": "2025-12-03",
+        "value": 57160
+      },
+      {
+        "date": "2025-12-04",
+        "value": 50130
+      },
+      {
+        "date": "2025-12-05",
+        "value": 51980
+      },
+      {
+        "date": "2025-12-08",
+        "value": 53850
+      },
+      {
+        "date": "2025-12-09",
+        "value": 50770
+      },
+      {
+        "date": "2025-12-10",
+        "value": 52380
+      },
+      {
+        "date": "2025-12-11",
+        "value": 58940
+      },
+      {
+        "date": "2025-12-12",
+        "value": 53080
+      },
+      {
+        "date": "2025-12-15",
+        "value": 66660
+      },
+      {
+        "date": "2025-12-16",
+        "value": 61890
+      },
+      {
+        "date": "2025-12-17",
+        "value": 67080
+      },
+      {
+        "date": "2025-12-18",
+        "value": 60640
+      },
+      {
+        "date": "2025-12-19",
+        "value": 57450
+      },
+      {
+        "date": "2025-12-22",
+        "value": 60430
+      },
+      {
+        "date": "2025-12-23",
+        "value": 65370
+      },
+      {
+        "date": "2025-12-24",
+        "value": 53210
+      },
+      {
+        "date": "2025-12-25",
+        "value": 62650
+      },
+      {
+        "date": "2025-12-26",
+        "value": 57370
+      },
+      {
+        "date": "2025-12-29",
+        "value": 59270
+      },
+      {
+        "date": "2025-12-30",
+        "value": 53400
+      },
+      {
+        "date": "2026-05-19",
+        "value": 0
+      }
+    ],
+    "63f32b56-ae49-4ef1-ab1b-a2eabdcdc97d": [
+      {
+        "date": "2025-11-19",
+        "value": 151750
+      },
+      {
+        "date": "2025-11-20",
+        "value": 145010
+      },
+      {
+        "date": "2025-11-21",
+        "value": 139570
+      },
+      {
+        "date": "2025-11-24",
+        "value": 141990
+      },
+      {
+        "date": "2025-11-25",
+        "value": 140620
+      },
+      {
+        "date": "2025-11-26",
+        "value": 151670
+      },
+      {
+        "date": "2025-11-27",
+        "value": 163280
+      },
+      {
+        "date": "2025-11-28",
+        "value": 160300
+      },
+      {
+        "date": "2025-12-01",
+        "value": 162540
+      },
+      {
+        "date": "2025-12-02",
+        "value": 170220
+      },
+      {
+        "date": "2025-12-03",
+        "value": 168760
+      },
+      {
+        "date": "2025-12-04",
+        "value": 176580
+      },
+      {
+        "date": "2025-12-05",
+        "value": 183690
+      },
+      {
+        "date": "2025-12-08",
+        "value": 179170
+      },
+      {
+        "date": "2025-12-09",
+        "value": 179200
+      },
+      {
+        "date": "2025-12-10",
+        "value": 178970
+      },
+      {
+        "date": "2025-12-11",
+        "value": 176120
+      },
+      {
+        "date": "2025-12-12",
+        "value": 185040
+      },
+      {
+        "date": "2025-12-15",
+        "value": 195520
+      },
+      {
+        "date": "2025-12-16",
+        "value": 187720
+      },
+      {
+        "date": "2025-12-17",
+        "value": 186760
+      },
+      {
+        "date": "2025-12-18",
+        "value": 181710
+      },
+      {
+        "date": "2025-12-19",
+        "value": 184300
+      },
+      {
+        "date": "2025-12-22",
+        "value": 180130
+      },
+      {
+        "date": "2025-12-23",
+        "value": 176650
+      },
+      {
+        "date": "2025-12-24",
+        "value": 173290
+      },
+      {
+        "date": "2025-12-25",
+        "value": 164580
+      },
+      {
+        "date": "2025-12-26",
+        "value": 168180
+      },
+      {
+        "date": "2025-12-29",
+        "value": 161940
+      },
+      {
+        "date": "2025-12-30",
+        "value": 158660
+      },
+      {
+        "date": "2026-05-19",
+        "value": 13973
+      }
+    ],
+    "a8462299-0894-4467-b31c-ac5f0c3579f3": [
+      {
+        "date": "2025-11-19",
+        "value": 194310
+      },
+      {
+        "date": "2025-11-20",
+        "value": 189880
+      },
+      {
+        "date": "2025-11-21",
+        "value": 200140
+      },
+      {
+        "date": "2025-11-24",
+        "value": 195780
+      },
+      {
+        "date": "2025-11-25",
+        "value": 188950
+      },
+      {
+        "date": "2025-11-26",
+        "value": 179620
+      },
+      {
+        "date": "2025-11-27",
+        "value": 173320
+      },
+      {
+        "date": "2025-11-28",
+        "value": 165810
+      },
+      {
+        "date": "2025-12-01",
+        "value": 167360
+      },
+      {
+        "date": "2025-12-02",
+        "value": 157580
+      },
+      {
+        "date": "2025-12-03",
+        "value": 145530
+      },
+      {
+        "date": "2025-12-04",
+        "value": 149000
+      },
+      {
+        "date": "2025-12-05",
+        "value": 139720
+      },
+      {
+        "date": "2025-12-08",
+        "value": 131680
+      },
+      {
+        "date": "2025-12-09",
+        "value": 135170
+      },
+      {
+        "date": "2025-12-10",
+        "value": 138730
+      },
+      {
+        "date": "2025-12-11",
+        "value": 129930
+      },
+      {
+        "date": "2025-12-12",
+        "value": 143490
+      },
+      {
+        "date": "2025-12-15",
+        "value": 124380
+      },
+      {
+        "date": "2025-12-16",
+        "value": 140180
+      },
+      {
+        "date": "2025-12-17",
+        "value": 131230
+      },
+      {
+        "date": "2025-12-18",
+        "value": 115940
+      },
+      {
+        "date": "2025-12-19",
+        "value": 114290
+      },
+      {
+        "date": "2025-12-22",
+        "value": 115850
+      },
+      {
+        "date": "2025-12-23",
+        "value": 103620
+      },
+      {
+        "date": "2025-12-24",
+        "value": 103230
+      },
+      {
+        "date": "2025-12-25",
+        "value": 104120
+      },
+      {
+        "date": "2025-12-26",
+        "value": 98900
+      },
+      {
+        "date": "2025-12-29",
+        "value": 117780
+      },
+      {
+        "date": "2025-12-30",
+        "value": 120220
+      },
+      {
+        "date": "2026-05-19",
+        "value": -13973
       }
     ]
   },
   "pnlInitialAssets": {
-    "f260f822-a7b6-4324-807d-c8e3ea322455": 29795000,
-    "e9aaa2c7-e316-418d-939d-abcae6171aea": 29795000,
-    "f5f1a765-9566-4984-9527-804ef0144d84": 1679000,
-    "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77": 1390500,
-    "aa6edb5c-8be3-4ed3-86a1-b7d14253c316": 1297500
+    "5a82cb20-8b2d-47c0-9b74-cf2c3c5e5855": 3160000,
+    "f260f822-a7b6-4324-807d-c8e3ea322455": 3160000,
+    "e9aaa2c7-e316-418d-939d-abcae6171aea": 3160000,
+    "f5f1a765-9566-4984-9527-804ef0144d84": 3160000,
+    "cf2dcb1c-00d2-47ba-b5c1-7b8e430dcf77": 3160000,
+    "aa6edb5c-8be3-4ed3-86a1-b7d14253c316": 3160000,
+    "e953b9f9-780c-49bd-9e68-589a079b0efa": 1390500,
+    "63f32b56-ae49-4ef1-ab1b-a2eabdcdc97d": 1395000,
+    "a8462299-0894-4467-b31c-ac5f0c3579f3": 1395500
   }
 }

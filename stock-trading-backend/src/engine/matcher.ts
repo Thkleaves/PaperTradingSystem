@@ -4,7 +4,6 @@ import { ordersStore } from '../store/orders.js'
 import { tradesStore } from '../store/trades.js'
 import { positionsStore } from '../store/positions.js'
 import { usersStore } from '../store/users.js'
-import { pnlCurveStore } from '../store/pnlCurve.js'
 import { pushEvents } from '../services/eventPusher.js'
 
 export function validateBuy(
@@ -34,27 +33,7 @@ type MatchResult = {
   error?: string
 }
 
-function computeUserPnl(userId: string): number {
-  const user = usersStore.getById(userId)
-  if (!user) return 0
-  const positions = positionsStore.getByUser(userId)
-  let positionValue = 0
-  for (const pos of positions) {
-    const stock = getStockByCode(pos.stockCode)
-    positionValue += pos.quantity * (stock?.initialPrice ?? pos.avgPrice)
-  }
-  const initialAsset = pnlCurveStore.getInitialAssets(userId)
-  if (initialAsset === 0) return 0
-  return user.balance + user.frozenBalance + positionValue - initialAsset
-}
-
-function updatePnlForUser(userId: string): void {
-  if (pnlCurveStore.getByUserId(userId).length === 0) return
-  const pnl = computeUserPnl(userId)
-  pnlCurveStore.appendEntry(userId, pnl)
-}
-
-export function matchOrder(newOrder: Order): MatchResult {
+export function matchOrder(newOrder: Order, simTime?: number): MatchResult {
   const stockCode = newOrder.stockCode
 
   const rawBuys = ordersStore.getPendingBuyOrders(stockCode)
@@ -114,6 +93,7 @@ export function matchOrder(newOrder: Order): MatchResult {
       stockCode,
       price: tradePrice,
       quantity: tradeQty,
+      time: simTime,
     })
     newTrades.push(trade)
 
@@ -163,8 +143,6 @@ export function matchOrder(newOrder: Order): MatchResult {
   }
 
   for (const userId of affectedUsers) {
-    updatePnlForUser(userId)
-
     const user = usersStore.getById(userId)
     const positions = positionsStore.getByUser(userId)
     const orders = ordersStore.getByUser(userId)

@@ -1,10 +1,15 @@
 import { Router, Request, Response } from 'express'
 import { sendToUser, getConnectionCount } from '../ws/server.js'
+import { getCurrentTimestamp } from '../index.js'
 
 const router = Router()
 
 router.get('/health', (_req: Request, res: Response) => {
   res.json({ status: 'ok', connections: getConnectionCount() })
+})
+
+router.get('/timestamp', (_req: Request, res: Response) => {
+  res.json({ timestamp: getCurrentTimestamp() })
 })
 
 router.post('/event', (req: Request, res: Response) => {

@@ -93,6 +93,10 @@ loadStocksFromCsv()
 loadSnapshot()
 startAutoSave(5000)
 
+setInterval(() => {
+  pnlCurveStore.settleDailyForAll()
+}, 30_000)
+
 app.listen(PORT, () => {
   console.log(`[server] 后台服务已启动, 端口 ${PORT}`)
 })
