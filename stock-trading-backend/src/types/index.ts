@@ -94,6 +94,7 @@ export interface CreateOrderRequest {
 export interface PnlCurveEntry {
   date: string
   value: number
+  pct: number
 }
 
 export type RealtimeEvent =

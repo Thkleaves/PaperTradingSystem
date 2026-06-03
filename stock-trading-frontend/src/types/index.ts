@@ -146,6 +146,7 @@ export interface WsErrorData {
 export interface PnlCurveEntry {
   date: string
   value: number
+  pct: number
 }
 
 export interface LoginResponse {

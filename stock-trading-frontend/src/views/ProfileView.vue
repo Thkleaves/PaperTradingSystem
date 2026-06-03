@@ -88,6 +88,12 @@ let resizeObserver: ResizeObserver | null = null
 
 const pnlCurveData = computed(() => pnlCurveStore.data)
 
+const initialAsset = computed(() => {
+  const data = pnlCurveData.value
+  if (data.length === 0) return 1
+  return (data[data.length - 1].value / (data[data.length - 1].pct || 0.01)) * 100
+})
+
 const crosshair = ref<{ idx: number; mouseX: number; mouseY: number } | null>(null)
 
 function findNearestPoint(mouseX: number, padLeft: number, pw: number, dataLen: number): number {
@@ -119,7 +125,7 @@ function drawPnlCurve() {
 
   const w = rect.width
   const h = rect.height
-  const pad = { top: 16, right: 16, bottom: 28, left: 60 }
+  const pad = { top: 16, right: 52, bottom: 28, left: 60 }
   const pw = w - pad.left - pad.right
   const ph = h - pad.top - pad.bottom
 
@@ -129,9 +135,10 @@ function drawPnlCurve() {
     grid: dark ? '#21262d' : '#e8eaed',
     text: dark ? '#8b949e' : '#5f6368',
     textMuted: dark ? '#6e7681' : '#9aa0a6',
-    line: dark ? '#58a6ff' : '#1a73e8',
-    gradientStart: dark ? 'rgba(88,166,255,0.12)' : 'rgba(26,115,232,0.12)',
-    gradientEnd: dark ? 'rgba(88,166,255,0.01)' : 'rgba(26,115,232,0.01)',
+    up: dark ? '#26a69a' : '#16a34a',
+    down: dark ? '#ef5350' : '#dc2626',
+    upFill: dark ? 'rgba(38,166,154,0.10)' : 'rgba(22,163,74,0.10)',
+    downFill: dark ? 'rgba(239,83,80,0.08)' : 'rgba(220,38,38,0.08)',
     dotStroke: dark ? '#161b22' : '#ffffff',
   }
 
@@ -143,12 +150,14 @@ function drawPnlCurve() {
   const data = pnlCurveData.value
   if (data.length < 2) return
 
+  const base = initialAsset.value
   const values = data.map((d) => d.value)
-  const minVal = Math.min(...values)
-  const maxVal = Math.max(...values)
+  const minVal = Math.min(...values, 0)
+  const maxVal = Math.max(...values, 0)
   const range = maxVal - minVal || 1
   const scaleY = (v: number) => pad.top + ph - ((v - minVal) / range) * ph
   const scaleX = (i: number) => pad.left + (i / (data.length - 1)) * pw
+  const zeroY = scaleY(0)
 
   ctx.strokeStyle = tc.grid
   ctx.lineWidth = 0.5
@@ -167,6 +176,16 @@ function drawPnlCurve() {
     ctx.fillText(formatMoney(labelVal), pad.left - 6, y + 4)
   }
 
+  for (let i = 0; i <= gridLines; i++) {
+    const y = pad.top + (ph / gridLines) * i
+    const labelVal = maxVal - (range / gridLines) * i
+    const pctVal = base > 0 ? (labelVal / base) * 100 : 0
+    ctx.fillStyle = tc.textMuted
+    ctx.font = '9px -apple-system, sans-serif'
+    ctx.textAlign = 'left'
+    ctx.fillText(`${pctVal >= 0 ? '+' : ''}${pctVal.toFixed(1)}%`, w - pad.right + 4, y + 4)
+  }
+
   const labelIndices = [0, Math.floor(data.length / 4), Math.floor(data.length / 2), Math.floor((3 * data.length) / 4), data.length - 1]
   ctx.fillStyle = tc.textMuted
   ctx.font = '10px -apple-system, sans-serif'
@@ -178,9 +197,28 @@ function drawPnlCurve() {
     }
   }
 
+  if (minVal < 0 && maxVal > 0) {
+    ctx.strokeStyle = tc.textMuted
+    ctx.lineWidth = 0.5
+    ctx.setLineDash([3, 3])
+    ctx.beginPath()
+    ctx.moveTo(pad.left, zeroY)
+    ctx.lineTo(w - pad.right, zeroY)
+    ctx.stroke()
+    ctx.setLineDash([])
+  }
+
+  const lastVal = values[values.length - 1]
+  const lineColor = lastVal >= 0 ? tc.up : tc.down
+
   const gradient = ctx.createLinearGradient(0, pad.top, 0, pad.top + ph)
-  gradient.addColorStop(0, tc.gradientStart)
-  gradient.addColorStop(1, tc.gradientEnd)
+  if (lastVal >= 0) {
+    gradient.addColorStop(0, tc.upFill)
+    gradient.addColorStop(1, 'rgba(38,166,154,0.01)')
+  } else {
+    gradient.addColorStop(0, 'rgba(239,83,80,0.01)')
+    gradient.addColorStop(1, tc.downFill)
+  }
 
   ctx.beginPath()
   ctx.moveTo(scaleX(0), scaleY(values[0]))
@@ -188,7 +226,7 @@ function drawPnlCurve() {
     ctx.lineTo(scaleX(i), scaleY(values[i]))
   }
 
-  ctx.strokeStyle = tc.line
+  ctx.strokeStyle = lineColor
   ctx.lineWidth = 1.5
   ctx.stroke()
 
@@ -216,9 +254,10 @@ function drawPnlCurve() {
     ctx.stroke()
     ctx.restore()
 
+    const dotColor = values[ch.idx] >= 0 ? tc.up : tc.down
     ctx.beginPath()
     ctx.arc(cx, cy, 5, 0, Math.PI * 2)
-    ctx.fillStyle = tc.line
+    ctx.fillStyle = dotColor
     ctx.fill()
     ctx.strokeStyle = tc.dotStroke
     ctx.lineWidth = 2.5
@@ -231,7 +270,7 @@ function drawPnlCurve() {
   } else {
     ctx.beginPath()
     ctx.arc(lastX, lastY, 4, 0, Math.PI * 2)
-    ctx.fillStyle = tc.line
+    ctx.fillStyle = lineColor
     ctx.fill()
     ctx.strokeStyle = tc.dotStroke
     ctx.lineWidth = 2
@@ -327,7 +366,7 @@ watch(pnlCurveData, () => {
             class="pnl-tooltip"
             :style="{
               left: crosshair.mouseX + 'px',
-              top: Math.max(0, crosshair.mouseY - 52) + 'px',
+              top: Math.max(0, crosshair.mouseY - 60) + 'px',
             }"
           >
             <div class="pnl-tooltip-date">{{ pnlCurveData[crosshair.idx].date }}</div>
@@ -335,6 +374,11 @@ watch(pnlCurveData, () => {
               :class="['pnl-tooltip-value', pnlCurveData[crosshair.idx].value >= 0 ? 'color-up' : 'color-down']"
             >
               {{ formatPnl(pnlCurveData[crosshair.idx].value) }}
+            </div>
+            <div
+              :class="['pnl-tooltip-pct', pnlCurveData[crosshair.idx].pct >= 0 ? 'color-up' : 'color-down']"
+            >
+              {{ pnlCurveData[crosshair.idx].pct >= 0 ? '+' : '' }}{{ pnlCurveData[crosshair.idx].pct.toFixed(2) }}%
             </div>
           </div>
         </div>
@@ -527,6 +571,12 @@ watch(pnlCurveData, () => {
 .pnl-tooltip-value {
   font-size: 13px;
   font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.pnl-tooltip-pct {
+  font-size: 11px;
+  font-weight: 500;
   font-family: var(--font-mono);
 }
 
